@@ -13,6 +13,7 @@ import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import android.view.View
 import com.google.android.material.navigation.NavigationView
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.*
@@ -33,11 +34,20 @@ class FeedActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_feed)
 
+
+
         drawerLayout = findViewById(R.id.main)
         menuButton = findViewById(R.id.menuButton)
         navigationView = findViewById(R.id.navigationView)
         searchView = findViewById(R.id.searchView)
         recyclerView = findViewById(R.id.recyclerView)
+
+        val plateId = resources.getIdentifier(
+            "search_plate", "id", packageName
+        )
+
+        searchView.findViewById<View>(plateId)
+            ?.background = null
 
         // Open Navigation Drawer
         menuButton.setOnClickListener {
@@ -222,7 +232,7 @@ class FeedActivity : AppCompatActivity() {
 
                         if (snapshot.child("username").exists()) {
 
-                            showUserInfo(snapshot, currentUser.email)
+                            showUserInfo(snapshot, currentUser?.email)
 
                         } else {
 

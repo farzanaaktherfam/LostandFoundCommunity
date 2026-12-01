@@ -12,41 +12,55 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:background="#F5F6FA"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="16dp"
+        android:textColor="#202124">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <ImageButton
                 android:id="@+id/menuButton"
                 android:layout_width="56dp"
                 android:layout_height="56dp"
-                android:padding="12dp"
                 android:background="?attr/selectableItemBackground"
-                android:contentDescription="Open menu"
-                android:src="@android:drawable/ic_menu_sort_by_size"
                 android:clickable="true"
+                android:contentDescription="Open menu"
+                android:enabled="true"
                 android:focusable="true"
-                android:enabled="true" />
+                android:padding="12dp"
+                android:src="@android:drawable/ic_menu_sort_by_size" />
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:paddingStart="12dp"
                 android:text="Feed"
+                android:textColor="#222222"
                 android:textSize="22sp"
-                android:textStyle="bold"
-                android:paddingStart="12dp" />
+                android:textStyle="bold" />
         </LinearLayout>
+
+
 
         <SearchView
             android:id="@+id/searchView"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="48dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/search_box_bg"
+            android:iconifiedByDefault="false"
             android:queryHint="Search by username"
-            android:iconifiedByDefault="false" />
+            android:queryBackground="@null"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:stateListAnimator="@null" />
+
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerView"

@@ -6,93 +6,120 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#FFFFFF"
     tools:context=".RegisterActivity">
 
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:layout_marginEnd="32dp"
         android:orientation="vertical"
-        android:gravity="center"
-        android:padding="10dp">
+        android:gravity="center_horizontal"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
+        <!-- Create Account Heading -->
         <TextView
             android:id="@+id/registerTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Create Account"
-            android:textSize="25sp"
+            android:text="Create account"
+            android:textAlignment="center"
+            android:textColor="#222222"
+            android:textSize="22sp"
             android:textStyle="bold"
-            android:textColor="@color/black"
-            android:gravity="center"
-            android:layout_marginBottom="15dp" />
+            android:layout_marginBottom="24dp"/>
+
+        <!-- Username -->
         <EditText
             android:id="@+id/name"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:ems="10"
-            android:layout_margin="5dp"
-            android:layout_marginTop="50dp"
+            android:layout_height="48dp"
             android:hint="Username"
-            android:inputType="text" />
+            android:inputType="text"
+            android:singleLine="true"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:textSize="14sp"
+            android:background="@drawable/login_input_bg"
+            android:layout_marginBottom="12dp"/>
 
+        <!-- Email -->
         <EditText
             android:id="@+id/email"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:ems="10"
-            android:layout_margin="5dp"
-            android:hint="Your Email"
-            android:inputType="textEmailAddress" />
+            android:layout_height="48dp"
+            android:hint="Email"
+            android:inputType="textEmailAddress"
+            android:singleLine="true"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:textSize="14sp"
+            android:background="@drawable/login_input_bg"
+            android:layout_marginBottom="12dp"/>
 
+        <!-- Password -->
         <EditText
             android:id="@+id/Password"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:ems="10"
-            android:layout_margin="5dp"
+            android:layout_height="48dp"
             android:hint="Password"
-            android:inputType="textPassword" />
+            android:inputType="textPassword"
+            android:singleLine="true"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:textSize="14sp"
+            android:background="@drawable/login_input_bg"
+            android:layout_marginBottom="12dp"/>
 
+        <!-- Confirm Password -->
         <EditText
             android:id="@+id/confirmPassword"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:ems="10"
-            android:layout_margin="5dp"
-            android:hint="Confirm Password"
-            android:inputType="textPassword" />
+            android:layout_height="48dp"
+            android:hint="Confirm password"
+            android:inputType="textPassword"
+            android:singleLine="true"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:textSize="14sp"
+            android:background="@drawable/login_input_bg"
+            android:layout_marginBottom="12dp"/>
 
+        <!-- Register Button -->
         <Button
             android:id="@+id/register"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_margin="8dp"
+            android:layout_height="48dp"
             android:text="Register"
-            android:backgroundTint="#3F51B5" />
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:backgroundTint="#3159E8"
+            android:layout_marginBottom="12dp"/>
 
-        <LinearLayout
-            android:layout_width="match_parent"
+        <!-- Login Link -->
+        <TextView
+            android:id="@+id/textView3"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:text="Have an account? Login"
+            android:textColor="#3159E8"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="8dp"
+            android:onClick="loginUser"/>
 
-            <TextView
-                android:id="@+id/textView3"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_margin="8dp"
-                android:text="Have an account?" />
-
-            <TextView
-                android:id="@+id/Login"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_margin="8dp"
-                android:text="Login"
-                android:onClick="loginUser" />
-
-        </LinearLayout>
+        <!-- Keep original Login ID for Kotlin -->
+        <TextView
+            android:id="@+id/Login"
+            android:layout_width="1dp"
+            android:layout_height="1dp"
+            android:visibility="gone"
+            android:onClick="loginUser"/>
 
     </LinearLayout>
 

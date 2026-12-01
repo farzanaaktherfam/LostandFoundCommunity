@@ -37,7 +37,6 @@ class RegisterActivity : AppCompatActivity() {
         confirm = findViewById(R.id.confirmPassword)
         register = findViewById(R.id.register)
         register.setOnClickListener {
-            Toast.makeText(this, "Button clicked", Toast.LENGTH_SHORT).show()
             startFeed(it)
         }
         Login = findViewById(R.id.Login)
@@ -52,7 +51,7 @@ class RegisterActivity : AppCompatActivity() {
     }
 
     fun startFeed(view: View) {
-        Toast.makeText(this, "Button is working", Toast.LENGTH_LONG).show()
+
         val sUser = user.text.toString().trim()
         val sEmail = email.text.toString().trim()
         val sPass = pass.text.toString()
