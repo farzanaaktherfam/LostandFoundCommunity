@@ -5,18 +5,21 @@
 
         <item
             android:id="@+id/createPost"
+            android:icon="@drawable/ic_add"
             android:title="Create Post" />
 
         <item
             android:id="@+id/yourPosts"
+            android:icon="@drawable/ic_dehaze"
             android:title="Your Posts" />
-
         <item
             android:id="@+id/resetPassword"
+            android:icon="@drawable/ic_key"
             android:title="Reset Password" />
 
         <item
             android:id="@+id/logout"
+            android:icon="@drawable/ic_logout"
             android:title="Logout" />
 
     </group>

@@ -48,6 +48,21 @@ class FeedActivity : AppCompatActivity() {
 
         searchView.findViewById<View>(plateId)
             ?.background = null
+        val searchTextId = resources.getIdentifier(
+            "search_src_text", "id", packageName
+        )
+
+        val searchText = searchView.findViewById<TextView>(
+            searchTextId
+        )
+
+        searchText?.setHintTextColor(
+            android.graphics.Color.parseColor("#45515E")
+        )
+
+        searchText?.setTextColor(
+            android.graphics.Color.parseColor("#263238")
+        )
 
         // Open Navigation Drawer
         menuButton.setOnClickListener {

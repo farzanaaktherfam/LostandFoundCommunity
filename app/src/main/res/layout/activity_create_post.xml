@@ -3,94 +3,127 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true">
+    android:fillViewport="true"
+    android:background="#FFFFFF">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp"
-        android:background="#FFFFFF">
+        android:orientation="vertical">
 
+        <!-- Page Title -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Create Post"
-            android:textSize="24sp"
+            android:textSize="20sp"
             android:textStyle="bold"
-            android:textColor="#202124"
-            android:gravity="center"
+            android:textColor="#222222"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="20dp"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Full Width Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#DDDDDD"
             android:layout_marginBottom="20dp"/>
 
-
-
-
-        <FrameLayout
+        <!-- Content -->
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="220dp"
-            android:background="#F1F3F4">
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="20dp">
 
-            <ImageView
-                android:id="@+id/selectedImage"
+            <!-- Image Preview -->
+            <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:scaleType="centerCrop"
-                android:contentDescription="Selected post image"/>
+                android:layout_height="180dp"
+                android:background="#8B6B4F">
 
-            <ImageView
-                android:id="@+id/placeholderIcon"
-                android:layout_width="120dp"
-                android:layout_height="120dp"
-                android:layout_gravity="center"
-                android:scaleType="fitCenter"
-                android:src="@android:drawable/ic_menu_gallery"
-                android:contentDescription="Gallery placeholder"/>
+                <ImageView
+                    android:id="@+id/selectedImage"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:contentDescription="Selected image"/>
 
-        </FrameLayout>
+                <ImageView
+                    android:id="@+id/placeholderIcon"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:layout_gravity="center"
+                    android:src="@android:drawable/ic_menu_camera"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="Image placeholder"/>
 
+            </FrameLayout>
 
+            <!-- Change Image Button -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/selectImageButton"
+                android:layout_width="wrap_content"
+                android:layout_height="35dp"
+                android:text="Change image"
+                android:textAllCaps="false"
+                android:textColor="#000000"
+                android:textSize="14sp"
+                android:textStyle="normal"
+                android:background="@drawable/bg_change_image"
+                android:backgroundTint="@null"
+                android:layout_gravity="start"
+                android:layout_marginTop="12dp"
+                android:paddingStart="20dp"
+                android:paddingEnd="29dp"
+                android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:stateListAnimator="@null"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"/>
 
-        <Button
-            android:id="@+id/selectImageButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Select Image"
-            android:layout_marginTop="12dp"/>
+            <!-- Caption Input -->
+            <EditText
+                android:id="@+id/captionInput"
+                android:layout_width="match_parent"
+                android:layout_height="110dp"
+                android:hint="Write a caption"
+                android:gravity="top|start"
+                android:inputType="textMultiLine|textCapSentences"
+                android:maxLength="100"
+                android:padding="12dp"
+                android:textSize="14sp"
+                android:background="@drawable/bg_caption"
+                android:layout_marginTop="12dp"/>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Write Caption"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:textColor="#202124"
-            android:layout_marginTop="20dp"/>
+            <!-- Caption Counter -->
+            <TextView
+                android:id="@+id/captionCounter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0/100"
+                android:textSize="12sp"
+                android:textColor="#777777"
+                android:gravity="end"
+                android:layout_marginTop="4dp"/>
 
-        <EditText
-            android:id="@+id/captionInput"
-            android:layout_width="match_parent"
-            android:layout_height="120dp"
-            android:gravity="top"
-            android:hint="Describe your lost or found item..."
-            android:inputType="textMultiLine"
-            android:padding="12dp"
-            android:background="@android:drawable/edit_text"
-            android:layout_marginTop="8dp"/>
-        <TextView
-            android:id="@+id/captionCounter"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="0/1024"
-            android:gravity="end"
-            android:textSize="12sp"
-            android:layout_marginTop="4dp"/>
+            <!-- Post Button -->
+            <Button
+                android:id="@+id/uploadPostButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Post"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#315FEA"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp"/>
 
-        <Button
-            android:id="@+id/uploadPostButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Upload Post"
-            android:layout_marginTop="20dp"/>
+        </LinearLayout>
 
     </LinearLayout>
 

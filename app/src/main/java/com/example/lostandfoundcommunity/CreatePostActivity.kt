@@ -24,7 +24,7 @@ import java.util.UUID
 class CreatePostActivity : AppCompatActivity() {
 
     private lateinit var selectedImage: ImageView
-    private lateinit var placeholderIcon: ImageView
+    private lateinit var placeholderIcon: View
     private lateinit var captionInput: EditText
     private lateinit var captionCounter: TextView
     private lateinit var selectImageButton: Button
@@ -34,13 +34,16 @@ class CreatePostActivity : AppCompatActivity() {
 
     private val cloudName = "rm2tl5y2"
     private val uploadPreset = "lostfound_preset"
-    private val maxCaptionLength = 1024
+    private val maxCaptionLength = 100
 
     private val imagePicker =
         registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+
             if (uri != null) {
                 imageUri = uri
+
                 selectedImage.setImageURI(uri)
+                selectedImage.visibility = View.VISIBLE
                 placeholderIcon.visibility = View.GONE
             }
         }
@@ -56,10 +59,19 @@ class CreatePostActivity : AppCompatActivity() {
         selectImageButton = findViewById(R.id.selectImageButton)
         uploadPostButton = findViewById(R.id.uploadPostButton)
 
+        // Initial image visibility
+        selectedImage.visibility = View.GONE
+        placeholderIcon.visibility = View.VISIBLE
+
+        // Caption limit
         captionInput.filters = arrayOf(
             android.text.InputFilter.LengthFilter(maxCaptionLength)
         )
 
+        // Initial counter
+        captionCounter.text = "0/100"
+
+        // Live character counter
         captionInput.addTextChangedListener(object : TextWatcher {
 
             override fun beforeTextChanged(
@@ -82,10 +94,12 @@ class CreatePostActivity : AppCompatActivity() {
             override fun afterTextChanged(s: Editable?) {}
         })
 
+        // Change image button
         selectImageButton.setOnClickListener {
             imagePicker.launch("image/*")
         }
 
+        // Post button
         uploadPostButton.setOnClickListener {
             uploadPost()
         }
@@ -137,6 +151,7 @@ class CreatePostActivity : AppCompatActivity() {
                 val username = snapshot.getValue(String::class.java)
 
                 if (username.isNullOrBlank()) {
+
                     uploadPostButton.isEnabled = true
 
                     Toast.makeText(
@@ -149,6 +164,7 @@ class CreatePostActivity : AppCompatActivity() {
                 }
 
                 Thread {
+
                     try {
 
                         val (imageUrl, publicId) =
@@ -176,13 +192,13 @@ class CreatePostActivity : AppCompatActivity() {
 
                                 finish()
                             }
-                            .addOnFailureListener {
+                            .addOnFailureListener { error ->
 
                                 uploadPostButton.isEnabled = true
 
                                 Toast.makeText(
                                     this,
-                                    "Firebase error: ${it.message}",
+                                    "Firebase error: ${error.message}",
                                     Toast.LENGTH_LONG
                                 ).show()
                             }
@@ -190,6 +206,7 @@ class CreatePostActivity : AppCompatActivity() {
                     } catch (e: Exception) {
 
                         runOnUiThread {
+
                             uploadPostButton.isEnabled = true
 
                             Toast.makeText(
@@ -202,19 +219,19 @@ class CreatePostActivity : AppCompatActivity() {
 
                 }.start()
             }
-            .addOnFailureListener {
+            .addOnFailureListener { error ->
 
                 uploadPostButton.isEnabled = true
 
                 Toast.makeText(
                     this,
-                    "Could not get username: ${it.message}",
+                    "Could not get username: ${error.message}",
                     Toast.LENGTH_LONG
                 ).show()
             }
     }
 
-    // Upload image to Cloudinary
+    // Cloudinary image upload
     private fun uploadImageToCloudinary(
         uri: Uri
     ): Pair<String, String> {
