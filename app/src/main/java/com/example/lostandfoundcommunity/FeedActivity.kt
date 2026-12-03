@@ -189,7 +189,8 @@ class FeedActivity : AppCompatActivity() {
             })
     }
 
-    // Search Posts by Username
+
+    // Search Posts by Item and Username
     private fun applyFilter() {
 
         val query = searchView.query.toString()
@@ -203,13 +204,15 @@ class FeedActivity : AppCompatActivity() {
         } else {
             shownPosts.addAll(
                 allPosts.filter {
-                    it.username.lowercase().contains(query)
+                    it.caption.lowercase().contains(query) ||
+                            it.username.lowercase().contains(query)
                 }
             )
         }
 
         adapter.notifyDataSetChanged()
     }
+
 
     // Load User Information
     private fun loadUserInfo() {
