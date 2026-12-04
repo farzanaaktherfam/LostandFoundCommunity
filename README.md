@@ -75,9 +75,9 @@ The application follows an activity-based Android structure and provides separat
 ### Account Management
 
 <p align="center">
-  <img src="screenshots/01_login.jpg" width="30%" height="220" />
-  <img src="screenshots/02_create_account.jpg" width="30%" height="220" />
-  <img src="screenshots/05_reset_password.jpg" width="30%" height="220" />
+  <img src="screenshots/01_login.jpg" width="30%" />
+  <img src="screenshots/02_create_account.jpg" width="30%" />
+  <img src="screenshots/05_reset_password.jpg" width="30%" />
 </p>
 
 
