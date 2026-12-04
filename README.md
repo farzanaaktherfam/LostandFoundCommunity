@@ -68,35 +68,36 @@ The application follows an activity-based Android structure and provides separat
 - Offers a simple and user-friendly interface.
 - Encourages cooperation and communication within a community.
 
+
 ## Screenshots
 
-### Login Screen
+### Account Management
 
-![Login Screen](screenshots/01_login.jpg)
-
-### Create Account Screen
-
-![Create Account Screen](screenshots/02_create_account.jpg)
+<p align="center">
+  <img src="screenshots/01_login.jpg" width="30%" />
+  <img src="screenshots/02_create_account.jpg" width="30%" />
+  <img src="screenshots/05_reset_password.jpg" width="30%" />
+</p>
 
 ### Community Feed
 
-![Community Feed](screenshots/03_feed.jpg)
+<p align="center">
+  <img src="screenshots/03_feed.jpg" width="45%" />
+</p>
 
 ### Navigation Drawer and Logout
 
-![Navigation Drawer and Logout](screenshots/04_%20navigation_%20drawer_%20and_logout%20.jpg)
+<p align="center">
+  <img src="screenshots/04_%20navigation_%20drawer_%20and_logout%20.jpg" width="45%" />
+</p>
 
-### Reset Password
+### Post Management
 
-![Reset Password](screenshots/05_reset_password.jpg)
+<p align="center">
+  <img src="screenshots/06_create_post.jpg" width="45%" />
+  <img src="screenshots/07_your_posts.jpg" width="45%" />
+</p>
 
-### Create Post
-
-![Create Post](screenshots/06_create_post.jpg)
-
-### Your Posts
-
-![Your Posts](screenshots/07_your_posts.jpg)
 
 ## Getting Started
 
