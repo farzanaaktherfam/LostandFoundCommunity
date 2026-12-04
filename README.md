@@ -84,7 +84,7 @@ The application follows an activity-based Android structure and provides separat
 
 ### Navigation Drawer and Logout
 
-![Navigation Drawer and Logout](screenshots/04_navigation_drawer_and_logout.jpg)
+![Navigation Drawer and Logout](screenshots/04_%20navigation_%20drawer_%20and_logout%20.jpg)
 
 ### Reset Password
 
