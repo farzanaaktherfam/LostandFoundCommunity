@@ -73,27 +73,53 @@ The application follows an activity-based Android structure and provides separat
 
 ### Account Management
 
-| | | |
-|:---:|:---:|:---:|
-| ![Login](screenshots/01_login.jpg) | ![Create Account](screenshots/02_create_account.jpg) | ![Reset Password](screenshots/05_reset_password.jpg) |
+<table align="center">
+  <tr>
+    <td align="center" style="padding: 10px;">
+      <img src="screenshots/01_login.jpg" alt="Login" width="260">
+    </td>
+    <td align="center" style="padding: 10px;">
+      <img src="screenshots/02_create_account.jpg" alt="Create Account" width="260">
+    </td>
+    <td align="center" style="padding: 10px;">
+      <img src="screenshots/05_reset_password.jpg" alt="Reset Password" width="260">
+    </td>
+  </tr>
+</table>
 
 ### Community Feed
 
-| |
-|:---:|
-| ![Community Feed](screenshots/03_feed.jpg) |
+<table align="center">
+  <tr>
+    <td align="center" style="padding: 10px;">
+      <img src="screenshots/03_feed.jpg" alt="Community Feed" width="260">
+    </td>
+  </tr>
+</table>
 
 ### Navigation Drawer and Logout
 
-| |
-|:---:|
-| ![Navigation Drawer and Logout](screenshots/04_%20navigation_%20drawer_%20and_logout%20.jpg) |
+<table align="center">
+  <tr>
+    <td align="center" style="padding: 10px;">
+      <img src="screenshots/04_%20navigation_%20drawer_%20and_logout%20.jpg" alt="Navigation Drawer and Logout" width="260">
+    </td>
+  </tr>
+</table>
 
 ### Post Management
 
-| | |
-|:---:|:---:|
-| ![Create Post](screenshots/06_create_post.jpg) | ![Your Posts](screenshots/07_your_posts.jpg) |
+<table align="center">
+  <tr>
+    <td align="center" style="padding: 10px;">
+      <img src="screenshots/06_create_post.jpg" alt="Create Post" width="260">
+    </td>
+    <td align="center" style="padding: 10px;">
+      <img src="screenshots/07_your_posts.jpg" alt="Your Posts" width="260">
+    </td>
+  </tr>
+</table>
+
 
 ## Getting Started
 
