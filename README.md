@@ -73,24 +73,25 @@ The application follows an activity-based Android structure and provides separat
 
 ### Account Management
 
+| | | |
 |:---:|:---:|:---:|
 | ![Login](screenshots/01_login.jpg) | ![Create Account](screenshots/02_create_account.jpg) | ![Reset Password](screenshots/05_reset_password.jpg) |
 
 ### Community Feed
 
-| Community Feed |
+| |
 |:---:|
 | ![Community Feed](screenshots/03_feed.jpg) |
 
 ### Navigation Drawer and Logout
 
-| Navigation Drawer and Logout |
+| |
 |:---:|
 | ![Navigation Drawer and Logout](screenshots/04_%20navigation_%20drawer_%20and_logout%20.jpg) |
 
 ### Post Management
 
-| Create Post | Your Posts |
+| | |
 |:---:|:---:|
 | ![Create Post](screenshots/06_create_post.jpg) | ![Your Posts](screenshots/07_your_posts.jpg) |
 
