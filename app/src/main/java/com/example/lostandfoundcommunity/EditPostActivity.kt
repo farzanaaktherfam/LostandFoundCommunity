@@ -68,6 +68,7 @@ class EditPostActivity : AppCompatActivity() {
     }
 
     private fun saveChanges() {
+
         val newCaption = captionInput.text.toString().trim()
 
         if (postId.isBlank()) {
@@ -90,18 +91,25 @@ class EditPostActivity : AppCompatActivity() {
         val pickedUri = selectedImageUri
 
         if (pickedUri == null) {
-            updatePost(newCaption, existingImageUrl)
+            updatePost(newCaption, existingImageUrl, null)
         } else {
             Thread {
                 try {
-                    val newUrl = uploadImageToCloudinary(pickedUri)
+                    val result = uploadImageToCloudinary(pickedUri)
 
                     runOnUiThread {
-                        updatePost(newCaption, newUrl)
+                        updatePost(
+                            newCaption,
+                            result.first,
+                            result.second
+                        )
                     }
+
                 } catch (e: Exception) {
+
                     runOnUiThread {
                         saveButton.isEnabled = true
+
                         Toast.makeText(
                             this,
                             "Image upload failed: ${e.message}",
@@ -113,17 +121,27 @@ class EditPostActivity : AppCompatActivity() {
         }
     }
 
-    private fun updatePost(caption: String, imageUrl: String) {
-        val updates = mapOf(
+    private fun updatePost(
+        caption: String,
+        imageUrl: String,
+        publicId: String?
+    ) {
+
+        val updates = mutableMapOf<String, Any>(
             "caption" to caption,
             "imageUrl" to imageUrl
         )
+
+        if (publicId != null) {
+            updates["publicId"] = publicId
+        }
 
         FirebaseDatabase.getInstance()
             .getReference("posts")
             .child(postId)
             .updateChildren(updates)
             .addOnSuccessListener {
+
                 Toast.makeText(
                     this,
                     "Post updated successfully",
@@ -134,7 +152,9 @@ class EditPostActivity : AppCompatActivity() {
                 finish()
             }
             .addOnFailureListener { error ->
+
                 saveButton.isEnabled = true
+
                 Toast.makeText(
                     this,
                     "Update failed: ${error.message}",
@@ -143,7 +163,8 @@ class EditPostActivity : AppCompatActivity() {
             }
     }
 
-    private fun uploadImageToCloudinary(uri: Uri): String {
+    private fun uploadImageToCloudinary(uri: Uri): Pair<String, String> {
+
         val boundary = "Boundary-${UUID.randomUUID()}"
 
         val connection = URL(
@@ -154,6 +175,7 @@ class EditPostActivity : AppCompatActivity() {
         connection.doOutput = true
         connection.connectTimeout = 15000
         connection.readTimeout = 60000
+
         connection.setRequestProperty(
             "Content-Type",
             "multipart/form-data; boundary=$boundary"
@@ -191,8 +213,9 @@ class EditPostActivity : AppCompatActivity() {
         val response = (
                 if (code in 200..299) connection.inputStream
                 else connection.errorStream
-                )?.bufferedReader()?.use { it.readText() }
-            ?: "Cloudinary upload error"
+                )?.bufferedReader()?.use {
+                it.readText()
+            } ?: "Cloudinary upload error"
 
         connection.disconnect()
 
@@ -201,6 +224,10 @@ class EditPostActivity : AppCompatActivity() {
         }
 
         val json = JSONObject(response)
-        return json.getString("secure_url")
+
+        val imageUrl = json.getString("secure_url")
+        val publicId = json.getString("public_id")
+
+        return Pair(imageUrl, publicId)
     }
 }

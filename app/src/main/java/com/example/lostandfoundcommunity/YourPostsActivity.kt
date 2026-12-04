@@ -1,7 +1,7 @@
-
 package com.example.lostandfoundcommunity
 
 import android.net.Uri
+import android.util.Log
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
@@ -18,9 +18,6 @@ import org.json.JSONObject
 import java.io.DataOutputStream
 import java.net.HttpURLConnection
 import java.net.URL
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 import kotlin.concurrent.thread
 
 class YourPostsActivity : AppCompatActivity() {
@@ -64,7 +61,7 @@ class YourPostsActivity : AppCompatActivity() {
         adapter = YourPostsAdapter(
             posts,
 
-            // Change Image
+
             onChangeImage = { post ->
                 pendingImagePost = post
                 imagePickerLauncher.launch("image/*")
@@ -142,6 +139,7 @@ class YourPostsActivity : AppCompatActivity() {
         database.addValueEventListener(postsListener!!)
     }
 
+
     private fun saveDescription(post: Post, description: String) {
 
         if (post.id.isEmpty()) return
@@ -153,7 +151,7 @@ class YourPostsActivity : AppCompatActivity() {
 
                 Toast.makeText(
                     this,
-                    "Description updated successfully",
+                    "Save successfully",
                     Toast.LENGTH_SHORT
                 ).show()
             }
@@ -167,13 +165,12 @@ class YourPostsActivity : AppCompatActivity() {
             }
     }
 
+
     private fun uploadImageToCloudinary(uri: Uri, post: Post) {
 
-        Toast.makeText(
-            this,
-            "Uploading image...",
-            Toast.LENGTH_SHORT
-        ).show()
+        val oldPublicId = post.publicId.ifEmpty {
+            CloudinaryHelper.publicIdFromUrl(post.imageUrl)
+        }
 
         thread {
 
@@ -240,20 +237,23 @@ class YourPostsActivity : AppCompatActivity() {
                     throw Exception("Cloudinary upload failed: $response")
                 }
 
-                val imageUrl = JSONObject(response).getString("secure_url")
+                val json = JSONObject(response)
+                val imageUrl = json.getString("secure_url")
+                val newPublicId = json.getString("public_id")
 
                 runOnUiThread {
 
                     database.child(post.id)
-                        .child("imageUrl")
-                        .setValue(imageUrl)
+                        .updateChildren(
+                            mapOf(
+                                "imageUrl" to imageUrl,
+                                "publicId" to newPublicId
+                            )
+                        )
                         .addOnSuccessListener {
 
-                            Toast.makeText(
-                                this,
-                                "Image changed successfully",
-                                Toast.LENGTH_SHORT
-                            ).show()
+
+                            removeOldImage(oldPublicId, newPublicId)
                         }
                         .addOnFailureListener {
 
@@ -279,6 +279,7 @@ class YourPostsActivity : AppCompatActivity() {
         }
     }
 
+    // Delete Post
     private fun deletePost(post: Post) {
 
         AlertDialog.Builder(this)
@@ -288,27 +289,99 @@ class YourPostsActivity : AppCompatActivity() {
 
                 if (post.id.isEmpty()) return@setPositiveButton
 
-                database.child(post.id)
-                    .removeValue()
-                    .addOnSuccessListener {
+                val publicId = post.publicId.ifEmpty {
+                    CloudinaryHelper.publicIdFromUrl(post.imageUrl)
+                }
 
-                        Toast.makeText(
-                            this,
-                            "Post deleted successfully",
-                            Toast.LENGTH_SHORT
-                        ).show()
-                    }
-                    .addOnFailureListener {
+                Toast.makeText(
+                    this,
+                    "Deleting post...",
+                    Toast.LENGTH_SHORT
+                ).show()
 
-                        Toast.makeText(
-                            this,
-                            "Delete failed: ${it.message}",
-                            Toast.LENGTH_LONG
-                        ).show()
+                thread {
+
+                    // Delete image from Cloudinary first
+                    val result =
+                        if (publicId.isEmpty()) {
+                            CloudinaryHelper.DeleteResult.NotFound
+                        } else {
+                            CloudinaryHelper.deleteImage(publicId)
+                        }
+
+                    runOnUiThread {
+
+                        if (result is CloudinaryHelper.DeleteResult.Failed) {
+
+                            Toast.makeText(
+                                this,
+                                "Could not delete image: ${result.reason}. Post not deleted.",
+                                Toast.LENGTH_LONG
+                            ).show()
+
+                            return@runOnUiThread
+                        }
+
+                        // Delete post from Firebase
+                        database.child(post.id)
+                            .removeValue()
+                            .addOnSuccessListener {
+
+                                val message =
+                                    if (result is CloudinaryHelper.DeleteResult.Deleted) {
+                                        "Post and image deleted successfully"
+                                    } else {
+                                        "Post deleted (image was already missing in Cloudinary)"
+                                    }
+
+                                Toast.makeText(
+                                    this,
+                                    message,
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+                            .addOnFailureListener {
+
+                                Toast.makeText(
+                                    this,
+                                    "Delete failed: ${it.message}",
+                                    Toast.LENGTH_LONG
+                                ).show()
+                            }
                     }
+                }
             }
             .setNegativeButton("Cancel", null)
             .show()
+    }
+
+
+    private fun removeOldImage(oldPublicId: String, newPublicId: String) {
+
+
+        if (oldPublicId.isEmpty() || oldPublicId == newPublicId) {
+            return
+        }
+
+        thread {
+
+            val result = CloudinaryHelper.deleteImage(oldPublicId)
+
+            Log.d("CloudinaryDelete", "old image $oldPublicId -> $result")
+
+
+            if (result is CloudinaryHelper.DeleteResult.Failed) {
+
+                runOnUiThread {
+
+                    Toast.makeText(
+                        this,
+                        "Image changed, but old image was not deleted: ${result.reason}",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+        }
     }
 
     override fun onDestroy() {

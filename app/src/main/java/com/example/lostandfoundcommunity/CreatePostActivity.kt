@@ -186,7 +186,7 @@ class CreatePostActivity : AppCompatActivity() {
 
                                 Toast.makeText(
                                     this,
-                                    "Post uploaded successfully",
+                                    "Post created successfully",
                                     Toast.LENGTH_SHORT
                                 ).show()
 

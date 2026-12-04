@@ -1,7 +1,14 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     id("com.google.gms.google-services")
+}
+
+val localProps = Properties().apply {
+    val f = rootProject.file("local.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
 }
 
 android {
@@ -16,6 +23,10 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
+
+        // Cloudinary keys come from local.properties (never committed to GitHub)
+        buildConfigField("String", "CLOUDINARY_API_KEY", "\"${localProps.getProperty("cloudinary.apiKey", "")}\"")
+        buildConfigField("String", "CLOUDINARY_API_SECRET", "\"${localProps.getProperty("cloudinary.apiSecret", "")}\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -34,6 +45,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
