@@ -73,7 +73,6 @@ The application follows an activity-based Android structure and provides separat
 
 ### Account Management
 
-| Login | Create Account | Reset Password |
 |:---:|:---:|:---:|
 | ![Login](screenshots/01_login.jpg) | ![Create Account](screenshots/02_create_account.jpg) | ![Reset Password](screenshots/05_reset_password.jpg) |
 
